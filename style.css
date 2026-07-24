@@ -1,0 +1,209 @@
+/* =============================================
+   BistroPOS Admin Dashboard — Custom Styles
+   ============================================= */
+
+/* ── Base ── */
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbars (Webkit) ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+.dark ::-webkit-scrollbar-thumb { background: #475569; }
+.dark ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+.sidebar-scrollbar::-webkit-scrollbar { width: 4px; }
+.sidebar-scrollbar::-webkit-scrollbar-thumb { background: #e2e8f0; }
+.dark .sidebar-scrollbar::-webkit-scrollbar-thumb { background: #334155; }
+
+/* ── Layout Transitions ── */
+.sidebar-transition {
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.content-transition {
+  transition: padding-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Submenu Accordion ── */
+.submenu-transition {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.25s ease;
+}
+
+.submenu-transition.open {
+  max-height: 500px;
+  opacity: 1;
+}
+
+/* ── Focus Ring ── */
+.focus-ring:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 2px;
+}
+
+/* ── CSS Ripple (buttons) ── */
+.ripple {
+  position: relative;
+  overflow: hidden;
+  transform: translate3d(0, 0, 0);
+}
+.ripple::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle, #fff 10%, transparent 10.01%);
+  background-repeat: no-repeat;
+  background-position: 50%;
+  transform: scale(10);
+  opacity: 0;
+  transition: transform 0.5s, opacity 1s;
+}
+.ripple:active::after {
+  transform: scale(0);
+  opacity: 0.3;
+  transition: 0s;
+}
+.dark .ripple::after {
+  background-image: radial-gradient(circle, #94a3b8 10%, transparent 10.01%);
+}
+
+/* ── Card Hover Lift ── */
+.hover-glow {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.hover-glow:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px -8px rgba(99, 102, 241, 0.18);
+}
+.dark .hover-glow:hover {
+  box-shadow: 0 8px 24px -8px rgba(99, 102, 241, 0.10);
+}
+
+/* ── Dropdown Scale ── */
+.dropdown-scale {
+  transform: scale(0.95);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.dropdown-scale.show {
+  transform: scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* =============================================
+   Sidebar Collapsed State
+   ============================================= */
+
+/* Hide text labels & chevrons instantly */
+.collapsed .sidebar-collapsed-hide {
+  display: none !important;
+}
+
+/* Rotate the toggle icon in navbar */
+.collapsed .sidebar-collapsed-rotate {
+  transform: rotate(180deg);
+}
+
+/* Center the logo header row */
+.collapsed .sidebar-header {
+  justify-content: center !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Center menu items — both single links & dropdown headers */
+.collapsed .sidebar-menu-item,
+.collapsed .submenu-header {
+  justify-content: center !important;
+  padding: 0.625rem 0 !important;
+}
+
+/* The inner <div> inside submenu-header that wraps icon+text */
+.collapsed .submenu-header > div {
+  width: auto;
+  justify-content: center;
+}
+
+/* Reset all icon margins so they sit centred */
+.collapsed .sidebar-menu-item i,
+.collapsed .submenu-header i {
+  margin: 0 !important;
+  width: auto !important;
+  font-size: 1.15rem;
+}
+
+/* Completely hide accordion panels when collapsed */
+.collapsed .submenu-transition {
+  display: none !important;
+}
+
+/* Sidebar section headings get a small divider instead */
+.collapsed .sidebar-section-title {
+  display: none !important;
+}
+
+/* The sidebar bottom logout area also centers */
+.collapsed .sidebar-bottom {
+  padding-left: 0.5rem !important;
+  padding-right: 0.5rem !important;
+}
+
+/* Tooltip on hover for collapsed sidebar items */
+.collapsed .sidebar-menu-item,
+.collapsed .submenu-header {
+  position: relative;
+}
+
+.collapsed .sidebar-tooltip {
+  display: none;
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%);
+  background: #0f172a;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+  z-index: 100;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+.collapsed .sidebar-tooltip::before {
+  content: "";
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 5px solid transparent;
+  border-right-color: #0f172a;
+}
+
+.collapsed .sidebar-menu-item:hover .sidebar-tooltip,
+.collapsed .submenu-header:hover .sidebar-tooltip {
+  display: block;
+}
+
+.dark .collapsed .sidebar-tooltip {
+  background: #1e293b;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+.dark .collapsed .sidebar-tooltip::before {
+  border-right-color: #1e293b;
+}
